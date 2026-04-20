@@ -1,0 +1,17 @@
+<h2>Chat con {{ usuario_destino.username }}</h2>
+
+{% for mensaje in mensajes %}
+    <div>
+        <b>{{ mensaje.remitente }}:</b> {{ mensaje.contenido }}
+    </div>
+{% empty %}
+    <p>No hay mensajes aún</p>
+{% endfor %}
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Enviar</button>
+</form>

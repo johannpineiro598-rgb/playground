@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Eliminar Página</h1>
+
+<p>¿Estás seguro?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Sí, eliminar</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Mi Perfil</h2>
+
+<div class="card p-4 shadow" style="max-width: 500px;">
+
+    <p><strong>Usuario:</strong> {{ user.username }}</p>
+
+    <p><strong>Nombre:</strong> {{ user.first_name }}</p>
+    <p><strong>Apellido:</strong> {{ user.last_name }}</p>
+
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" width="120" class="mb-3 rounded">
+    {% endif %}
+
+    <p><strong>Bio:</strong> {{ user.profile.bio }}</p>
+
+    <a href="{% url 'editar_perfil' %}" class="btn btn-primary">
+        Editar perfil
+    </a>
+
+</div>
+
+{% endblock %}

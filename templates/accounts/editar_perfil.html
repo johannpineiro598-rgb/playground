@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Editar Perfil</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="card p-3 mb-3">
+        <h4>Datos personales</h4>
+        {{ user_form.as_p }}
+    </div>
+
+    <div class="card p-3 mb-3">
+        <h4>Perfil</h4>
+
+        {% if profile.avatar %}
+            <p>Avatar actual:</p>
+            <img src="{{ profile.avatar.url }}" width="120" class="mb-2 rounded">
+        {% endif %}
+
+        {{ profile_form.as_p }}
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar cambios
+    </button>
+
+</form>
+
+{% endblock %}

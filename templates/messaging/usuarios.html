@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Usuarios</h2>
+
+{% for user in users %}
+    <div class="card p-2 mb-2">
+        <b>{{ user.username }}</b>
+
+        <a class="btn btn-sm btn-primary float-end"
+           href="{% url 'chat' user.username %}">
+            Enviar mensaje
+        </a>
+    </div>
+{% empty %}
+    <p>No hay usuarios</p>
+{% endfor %}
+
+{% endblock %}

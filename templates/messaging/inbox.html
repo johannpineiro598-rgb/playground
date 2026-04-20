@@ -1,0 +1,38 @@
+<h2>Inbox</h2>
+
+{% for mensaje in mensajes %}
+
+    <div class="mb-3 p-2 border rounded">
+
+        <!-- REMITENTE -->
+        <b>
+            {% if mensaje.remitente == user %}
+                Tú
+            {% else %}
+                {{ mensaje.remitente.username }}
+            {% endif %}
+        </b>:
+
+        <!-- CONTENIDO -->
+        {{ mensaje.contenido|truncatechars:50 }}
+
+        <br>
+
+        <!-- LINK AL CHAT CORRECTO -->
+        {% if mensaje.remitente == user %}
+            <a href="{% url 'chat' mensaje.destinatario.username %}" class="btn btn-sm btn-primary mt-1">
+                Ir al chat
+            </a>
+        {% else %}
+            <a href="{% url 'chat' mensaje.remitente.username %}" class="btn btn-sm btn-primary mt-1">
+                Ir al chat
+            </a>
+        {% endif %}
+
+    </div>
+
+{% empty %}
+
+    <p>No tenés mensajes aún</p>
+
+{% endfor %}

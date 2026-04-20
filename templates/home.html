@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center p-5 bg-light rounded">
+
+  <h1 class="mb-3">Bienvenido a mi Blog 🚀</h1>
+
+  <p class="lead">
+    Este es un proyecto hecho con Django donde podés leer y crear páginas,
+    registrarte y enviar mensajes.
+  </p>
+
+  <hr>
+
+  <a href="{% url 'lista_paginas' %}" class="btn btn-primary">
+    Ver páginas
+  </a>
+
+  <a href="{% url 'about' %}" class="btn btn-outline-secondary">
+    Acerca de mí
+  </a>
+
+</div>
+
+{% endblock %}
